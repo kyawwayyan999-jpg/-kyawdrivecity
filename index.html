@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kyaw Drive City</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNjI0NGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTFmNWUiLz48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0iYyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTAiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3QgeT0iMzkyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjEyMCIgZmlsbD0iIzIyMjUyYyIvPjxwYXRoIGQ9Ik0zMCA0NTJINDgyIiBzdHJva2U9IiNmZmQyM2YiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1kYXNoYXJyYXk9IjQ2IDMwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwzNCkiPjxwYXRoIGQ9Ik05MiAzNTBMMTA4IDI4MlExMjAgMjUyIDE1NCAyNDhMMjA0IDE5MFEyMTYgMTc4IDIzOCAxNzhIMzAwUTMyMiAxNzggMzM2IDE5MkwzNzYgMjQ4UTQxOCAyNTQgNDI0IDI5Mkw0MzIgMzUwWiIgZmlsbD0iI2ZmZDIzZiIvPjxwYXRoIGQ9Ik0xNzQgMjQ4TDIxNiAyMDJIMjUyVjI0OFogTTI2OCAyNDhWMjAySDMwMEwzMzggMjQ4WiIgZmlsbD0iIzE2MjQ0YSIvPjxyZWN0IHg9IjIzNiIgeT0iMTUyIiB3aWR0aD0iNDAiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMzUyIiByPSIzOCIgZmlsbD0iIzExMSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjM1MiIgcj0iMTYiIGZpbGw9IiNiYmIiLz48Y2lyY2xlIGN4PSIzNjgiIGN5PSIzNTIiIHI9IjM4IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMzY4IiBjeT0iMzUyIiByPSIxNiIgZmlsbD0iI2JiYiIvPjwvZz48dGV4dCB4PSIyNTYiIHk9IjE1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiI+SzwvdGV4dD48L2c+PC9zdmc+">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,"Noto Sans Myanmar",sans-serif;color:#fff;touch-action:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%}
+.p{position:fixed;background:rgba(10,14,22,.65);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.7}
+#info{top:8px;left:8px;max-width:58vw}
+#map{position:fixed;top:8px;right:8px;width:110px;height:110px;border-radius:12px;border:2px solid #fff6}
+#msg{position:fixed;top:128px;left:50%;transform:translateX(-50%);background:#000b;padding:6px 14px;border-radius:20px;font-size:14px;text-align:center;width:max-content;max-width:92vw}
+#tools{position:fixed;top:126px;right:8px;display:flex;flex-direction:column;gap:6px;margin-top:40px}
+button{font:inherit;color:#fff;border:0;border-radius:12px;background:rgba(10,14,22,.7);padding:8px 12px;cursor:pointer}
+#wheel{position:fixed;left:10px;bottom:14px;width:150px;height:150px}
+#pedals{position:fixed;right:10px;bottom:14px;display:flex;gap:10px;align-items:flex-end}
+.pd{width:68px;border-radius:14px;font-weight:bold;border:2px solid #fff5}
+#brk{height:90px;background:#b3261ecc}#gas{height:130px;background:#1b7f3acc}
+#speed{position:fixed;left:50%;bottom:175px;transform:translateX(-50%);text-align:center;text-shadow:0 1px 4px #000}
+#speed b{font-size:36px;display:block;line-height:1}
+#dash{position:fixed;left:0;right:0;bottom:0;height:185px;background:linear-gradient(#333a44,#0c0e12);border-radius:50% 50% 0 0/30px 30px 0 0;display:none;pointer-events:none}
+.pillar{position:fixed;top:0;bottom:150px;width:5vw;background:#0c0e12;display:none;pointer-events:none}
+#menu{position:fixed;inset:0;background:linear-gradient(160deg,#101a33,#3a1d4f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;z-index:9;overflow:auto}
+#menu h1{font-size:30px;color:#ffd23f}
+#menu button{width:min(300px,90vw);padding:14px;font-size:17px;background:#ffd23f;color:#111;font-weight:bold}
+#menu button.alt{background:#4fc3f7}
+#menu small{opacity:.8;line-height:2}
+@media (orientation:landscape) and (max-height:600px){
+#tools{top:8px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row;margin:0;white-space:nowrap}
+#tools button{padding:6px 10px;font-size:13px}
+#map{width:90px;height:90px}
+#info{max-width:28vw}
+#msg{top:50px;max-width:56vw}
+#dash{height:30vh}
+.pillar{bottom:24vh}
+#wheel{width:min(150px,42vh);height:min(150px,42vh)}
+#gas{height:min(130px,36vh)}#brk{height:min(90px,26vh)}
+#speed{bottom:8px}
+#menu{justify-content:flex-start;gap:8px;padding:12px}
+#menu button{padding:10px}
+}
+#rotate{position:fixed;left:50%;bottom:200px;transform:translateX(-50%);background:#ffd23f;color:#111;padding:6px 14px;border-radius:20px;font-size:13px;white-space:nowrap;display:none;pointer-events:none}
+@media (orientation:portrait){body.play #rotate{display:block}#speed{bottom:240px}}
+.mir{position:fixed;display:none;border:3px solid #15171c;border-radius:10px;box-shadow:0 0 0 1px #aaa;pointer-events:none}
+#mb{left:35vw;width:30vw;top:180px;height:56px}#ml{left:8px;bottom:290px;width:110px;height:70px}#mr{right:8px;bottom:290px;width:110px;height:70px}
+@media (orientation:landscape) and (max-height:600px){
+#mb{left:37vw;width:26vw;top:48px;height:17vh}#msg{top:calc(58px + 17vh)}
+#ml,#mr{top:27vh;bottom:auto;width:17vw;height:24vh}#ml{left:6vw}#mr{right:6vw}
+}
+#mirPanel{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);display:none;gap:6px;background:#000c;padding:8px;border-radius:14px;white-space:nowrap}
+#mirPanel.open{display:flex}
+#shift{display:flex;flex-direction:column;gap:4px}
+#shift button{width:46px;height:52px;font-size:22px;font-weight:bold;border:2px solid #fff5}
+#shift button.on{background:#ffd23f;color:#111}
+#tank{width:96px;height:9px;margin:4px auto 0;background:#000a;border-radius:5px;overflow:hidden}
+#tank i{display:block;height:100%}
+#pct{font-size:12px}
+#fill{position:fixed;z-index:2;left:50%;bottom:350px;transform:translateX(-50%);display:none;background:#ff8a00;color:#111;font-weight:bold;font-size:17px;padding:12px 20px;white-space:nowrap}
+#pedals{gap:8px!important}
+@media (orientation:landscape) and (max-height:600px){#fill{bottom:100px}#wheel{width:min(170px,46vh);height:min(170px,46vh)}}
+#hbox{display:none;grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:4px;background:#000a;padding:5px;border-radius:12px}
+#hbox button{padding:0;font-size:19px;font-weight:bold;background:#3a404c;border-radius:50%}
+#hbox button.on{background:#ffd23f;color:#111}
+.manual #hbox{display:grid}.manual #shift{display:none}
+@media (orientation:portrait){
+#tools{gap:4px!important}#tools button{padding:4px 10px;font-size:13px}
+.manual #wheel{width:118px;height:118px;left:6px}
+.manual #pedals{right:6px;gap:5px!important}
+.manual #hbox{grid-template-columns:repeat(3,34px);grid-auto-rows:38px;gap:3px;padding:4px}
+.manual .pd{width:54px;font-size:12px;padding:0}
+}
+/* clean layout */
+#dash,.pillar{display:none!important}
+#map{left:8px;right:auto;top:8px;width:80px;height:80px}
+#info{left:96px;top:8px;max-width:180px;font-size:12px;line-height:1.5;padding:4px 8px}
+#tools{top:8px;right:8px;left:auto;transform:none;flex-direction:row;margin:0;gap:8px!important}
+#tools button{width:42px;height:42px;padding:0!important;border-radius:50%;font-size:18px!important}
+#panel{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:none;grid-template-columns:repeat(3,auto);gap:8px;background:#0b0e15ee;padding:14px;border-radius:16px;white-space:nowrap;text-align:center}
+#panel.open{display:grid}
+#panel div,#close{grid-column:1/-1}
+#panel button{background:#2c3340}
+#msg{top:100px;font-size:13px}
+#speed{width:104px;height:104px;border-radius:50%;bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-shadow:none}
+#speed b{font-size:30px}#speed small{font-size:10px;opacity:.7}
+#gname{font-size:14px;font-weight:bold;color:#ffd23f}#pct{font-size:10px}
+#shift,#hbox{position:fixed;right:10px;bottom:152px}
+#shift{flex-direction:row;gap:6px}
+#fill{bottom:128px}
+#mb{left:35vw;width:30vw;top:56px;height:56px}
+#ml,#mr{top:auto;bottom:300px;width:100px;height:62px}
+@media (orientation:portrait){
+#msg{top:122px}
+#mb{top:58px;left:30vw;width:40vw}
+#info{max-width:150px;top:94px;left:8px}
+#msg{top:150px}
+#speed{width:86px;height:86px;bottom:170px;left:42%}
+#speed b{font-size:24px}
+#wheel,.manual #wheel{width:128px;height:128px;left:6px}
+#fill{bottom:380px}
+#rotate{bottom:380px}
+}
+@media (orientation:landscape) and (max-height:600px){
+#mb{left:37vw;width:26vw;top:8px;height:17vh}#msg{top:calc(16px + 17vh)}
+#ml,#mr{top:100px;bottom:auto;width:16vw;height:21vh}#ml{left:8px}#mr{right:8px}
+#shift,#hbox{right:164px;bottom:14px}
+#speed{bottom:10px}
+#fill{bottom:122px}
+}
+#hbox{width:150px;height:131px;background:none;padding:0;touch-action:none;cursor:pointer}
+.manual #hbox{display:block}
+@media (orientation:portrait){#hbox{width:140px;height:123px}#speed{left:30%}}
+#hbox{width:100px!important;height:88px!important;opacity:.9}
+#shop{position:fixed;inset:0;z-index:10;background:#101a33;display:none;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto}
+#shop h2{font-size:17px;color:#ffd23f;text-align:center}
+#cars{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#shop button{background:#4fc3f7;color:#111;font-weight:bold;padding:12px 16px}
+#panel{max-height:96vh;overflow:auto}
+#lamp.on{background:#ffd23f!important}
+#panel label{background:#2c3340;border-radius:12px;padding:8px 12px;cursor:pointer}
+#sigs{position:fixed;z-index:3;display:flex;gap:6px;left:calc(63vw + 8px);top:8px}
+#sigs button{width:9vmin;height:9vmin;min-width:34px;min-height:34px;border-radius:50%;padding:0;font-size:4vmin;background:#222c;color:#8a8;border:2px solid #fff4}
+#sgH{color:#e66!important}
+@media (orientation:portrait){#sigs{left:auto;right:8px;top:122px}}
+#sigs button.act{border-color:#ffa000}#sigs button.lit{background:#ffa000!important;color:#111!important;box-shadow:0 0 12px #ffa000}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:20}
+#drowsy{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:4;background:linear-gradient(#000 0,transparent 38%,transparent 62%,#000 100%)}
+#rest{position:fixed;z-index:2;left:50%;transform:translateX(-50%);display:none;background:#ff7eb6;color:#111;font-weight:bold;white-space:nowrap;bottom:40vmin!important;font-size:3.6vmin!important;padding:2.5vmin 4vmin!important}
+@media (orientation:portrait){#rest{bottom:74vmin!important}}
+#acts{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:32vmin;display:flex;flex-direction:column-reverse;align-items:center;gap:6px;pointer-events:none}
+#acts button{position:static!important;transform:none!important;bottom:auto!important;pointer-events:auto;display:none;font-size:3.4vmin!important;padding:2vmin 4vmin!important;font-weight:bold;white-space:nowrap;color:#111;background:#ffd23f}
+#acts #rest{background:#ff7eb6}#acts #fill{background:#ff8a00}#acts #eat{background:#ff6b4a}#acts #enter,#acts #exit{background:#4fc3f7}
+@media (orientation:portrait){#acts{bottom:66vmin}}
+#inside,#food{position:fixed;z-index:15;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;gap:8px;background:#0b0e15f2;padding:16px;border-radius:16px;min-width:250px;max-height:94vh;overflow:auto;text-align:center}
+#inside button,#food button{background:#2c3340;padding:12px}
+#inside h3,#food h3{color:#ffd23f}
+#foods{display:flex;flex-direction:column;gap:6px}
+#look{position:fixed;inset:0;display:none}body.foot #look{display:block}
+#joy{position:fixed;left:3vmin;bottom:3vmin;width:32vmin;height:32vmin;border-radius:50%;border:2px solid #fff7;background:#ffffff1a;display:none;z-index:2;touch-action:none}
+body.foot #joy{display:block}
+#jk{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#fffa;pointer-events:none}
+body.foot #wheel,body.foot #pedals,body.foot #hbox,body.foot #shift,body.foot #speed,body.foot #sigs{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="look"></div>
+<div class="pillar" style="left:0;clip-path:polygon(0 0,35% 0,100% 100%,0 100%)"></div>
+<div class="pillar" style="right:0;clip-path:polygon(65% 0,100% 0,100% 100%,0 100%)"></div>
+<div id="dash"></div>
+<div class="mir" id="mb"></div><div class="mir" id="ml"></div><div class="mir" id="mr"></div>
+<div class="p" id="info"></div>
+<canvas id="map" width="220" height="220"></canvas>
+<div id="msg"></div>
+
+
+<div id="tools"><button id="lamp">💡</button><button id="cam">📷</button><button id="opt">⚙️</button></div>
+<div id="panel">
+<button id="trans">⚙️ Auto</button>
+<button id="full">⛶ အပြည့်</button>
+<button id="home">🏠 Menu</button>
+<div>ဘက်မှန်</div>
+<button id="t_ml"></button><button id="t_mb"></button><button id="t_mr"></button>
+<button id="night"></button><button id="assist"></button>
+<label>🔊 ကိုယ်ပိုင် အင်ဂျင်သံ<input type="file" id="f_engine" accept="audio/*" hidden></label><label>📢 ကိုယ်ပိုင် ဟွန်းသံ<input type="file" id="f_horn" accept="audio/*" hidden></label><button id="sndReset">↩ မူလအသံ</button>
+<button id="close">✖ ပိတ်မယ်</button>
+</div>
+<div id="speed"><span id="gname">D</span><b id="kmh">0</b><small>km/h</small><span id="pct"></span></div>
+<div id="sigs"><button id="sgL">◀</button><button id="sgH">⚠</button><button id="sgR">▶</button></div>
+<svg id="wheel" viewBox="-80 -80 160 160">
+<g id="rot">
+<circle r="68" fill="none" stroke="#15171c" stroke-width="18"/>
+<circle r="77" fill="none" stroke="#aaa" stroke-width="2"/>
+<path d="M-66 0H66M0 0V66" stroke="#2b2f38" stroke-width="16"/>
+<circle id="hub" r="26" fill="#2b2f38" stroke="#ffd23f" stroke-width="2"/>
+<text y="5" text-anchor="middle" fill="#ffd23f" font-size="17">📢</text>
+<rect x="-5" y="-77" width="10" height="17" fill="#ffd23f"/>
+</g>
+</svg>
+<div id="pedals">
+<div id="shift"><button id="gD" class="on">D</button><button id="gR">R</button></div>
+<svg id="hbox" viewBox="0 0 160 140"><rect x="1" y="1" width="158" height="138" rx="14" fill="#f2f2f2"/><path d="M20 70H140M20 70V30M60 30V110M100 30V110M140 30V110" stroke="#15171c" stroke-width="7" stroke-linecap="round" fill="none"/><g font-size="14" font-weight="bold" text-anchor="middle" fill="#15171c"><text x="20" y="13">R</text><text x="60" y="13">1</text><text x="60" y="135">2</text><text x="100" y="13">3</text><text x="100" y="135">4</text><text x="140" y="13">5</text><text x="140" y="135">6</text></g><g id="knob"><circle r="17" fill="#22252c" stroke="#ffd23f" stroke-width="3"/><text id="ktxt" y="5" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">1</text></g></svg>
+<button class="pd" id="brk">ဘရိတ်</button>
+<button class="pd" id="gas">လီဗာ</button>
+</div>
+<div id="rotate">🔄 ဖုန်းကို အလျားလိုက် ကိုင်ပါ</div>
+<div id="fade"></div><div id="drowsy"></div><div id="joy"><i id="jk"></i></div>
+<div id="acts"><button id="fill"></button><button id="exit">🚶 ကားပေါ်က ဆင်းမယ်</button><button id="enter">🚗 ကားပေါ်တက်မယ်</button><button id="door">🚪 အိမ်ထဲဝင်မယ်</button></div>
+<div id="inside"><h3>🏠 အိမ်ထဲ</h3><button id="inSleep">🛏️ အိပ်မယ်</button><button id="inOut">🚪 အပြင်ထွက်မယ်</button></div>
+<div id="shop"><h2 id="money"></h2><div id="cars"></div><button id="back">⬅ ပြန်မယ်</button></div>
+<div id="menu">
+<img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNjI0NGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YTFmNWUiLz48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0iYyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTAiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3QgeT0iMzkyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjEyMCIgZmlsbD0iIzIyMjUyYyIvPjxwYXRoIGQ9Ik0zMCA0NTJINDgyIiBzdHJva2U9IiNmZmQyM2YiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1kYXNoYXJyYXk9IjQ2IDMwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwzNCkiPjxwYXRoIGQ9Ik05MiAzNTBMMTA4IDI4MlExMjAgMjUyIDE1NCAyNDhMMjA0IDE5MFEyMTYgMTc4IDIzOCAxNzhIMzAwUTMyMiAxNzggMzM2IDE5MkwzNzYgMjQ4UTQxOCAyNTQgNDI0IDI5Mkw0MzIgMzUwWiIgZmlsbD0iI2ZmZDIzZiIvPjxwYXRoIGQ9Ik0xNzQgMjQ4TDIxNiAyMDJIMjUyVjI0OFogTTI2OCAyNDhWMjAySDMwMEwzMzggMjQ4WiIgZmlsbD0iIzE2MjQ0YSIvPjxyZWN0IHg9IjIzNiIgeT0iMTUyIiB3aWR0aD0iNDAiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTYwIiBjeT0iMzUyIiByPSIzOCIgZmlsbD0iIzExMSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjM1MiIgcj0iMTYiIGZpbGw9IiNiYmIiLz48Y2lyY2xlIGN4PSIzNjgiIGN5PSIzNTIiIHI9IjM4IiBmaWxsPSIjMTExIi8+PGNpcmNsZSBjeD0iMzY4IiBjeT0iMzUyIiByPSIxNiIgZmlsbD0iI2JiYiIvPjwvZz48dGV4dCB4PSIyNTYiIHk9IjE1MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZiI+SzwvdGV4dD48L2c+PC9zdmc+" width="110" height="110" alt=""><h1>Kyaw Drive City</h1>
+<div>မြို့ထဲ ကားမောင်းဂိမ်း</div>
+<button id="mTaxi">🚕 Taxi မောင်းမယ်</button>
+<button id="mFree" class="alt">🚗 ရိုးရိုးမောင်းမယ်</button>
+<button id="mShop" class="alt">🚘 ကားဝယ်မယ် / ရွေးမယ်</button>
+<small>ဖုန်း: စတီယာရင်ကို လှည့်ပါ၊ လီဗာ/ဘရိတ်ကို ဖိထားပါ<br>ညာဘက်မောင်း (မြန်မာနိုင်ငံပုံစံ)၊ ကားမောင်းသူ ညာဘက်ထိုင်<br>ကွန်ပျူတာ: Q/E/Z=အချက်ပြမီး ဘယ်/ညာ/အရေးပေါ်, B=အိမ်အနားယူ, WASD / Arrow, Space=ဘရိတ်, R=နောက်ဂီယာ, 0-6=Manual ဂီယာ, F=ဆီဖြည့်, C=View, L=မီး, H=ဟွန်း</small>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+if(navigator.userAgent.includes('RDCApp'))document.getElementById('full').style.display='none';
+const cv=$('gl'),gl=cv.getContext('webgl',{antialias:true});
+if(!gl){$('menu').innerHTML='ဒီဖုန်း/browser မှာ WebGL မရပါ။ Chrome နဲ့ ဖွင့်ကြည့်ပါ။';throw new Error('no webgl')}
+/* ---------- WebGL ---------- */
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec3 p,c;uniform mat4 V,M;varying vec3 vc,vw;varying float d;void main(){vec4 w=M*vec4(p,1.);gl_Position=V*w;vc=c;vw=w.xyz;d=gl_Position.w;}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec3 vc,vw;varying float d;uniform float N,E,F;uniform vec4 L;void main(){float n=N*(1.-E);vec3 c=vc*mix(vec3(1.),vec3(.34,.37,.52),n);vec2 q=vw.xz-L.xy;float f=dot(q,L.zw),sd=abs(q.x*L.w-q.y*L.z);float b=step(1.5,f)*(1.-smoothstep(25.,55.,f))*(1.-smoothstep(1.5+f*.22,4.+f*.4,sd));c+=vc*vec3(1.,.93,.72)*b*n*1.5;vec3 sky=mix(vec3(.62,.78,.92),vec3(.04,.06,.14),N);gl_FragColor=vec4(mix(c,sky,clamp((d-60.)/(220.*F),0.,1.)*(1.-E*.7)),1.);}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+const aP=gl.getAttribLocation(pr,'p'),aC=gl.getAttribLocation(pr,'c'),uV=gl.getUniformLocation(pr,'V'),uM=gl.getUniformLocation(pr,'M');
+const uN=gl.getUniformLocation(pr,'N'),uE=gl.getUniformLocation(pr,'E'),uL=gl.getUniformLocation(pr,'L'),uF=gl.getUniformLocation(pr,'F');
+gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);gl.enable(gl.DEPTH_TEST);
+function box(a,x,y,z,w,h,d,c){
+ const X=[x-w/2,x+w/2],Y=[y-h/2,y+h/2],Z=[z-d/2,z+d/2];
+ const F=[[[0,1,0],[0,1,1],[1,1,1],[1,1,0],1],[[0,0,0],[1,0,0],[1,0,1],[0,0,1],.4],[[0,0,1],[1,0,1],[1,1,1],[0,1,1],.85],[[1,0,0],[0,0,0],[0,1,0],[1,1,0],.6],[[1,0,1],[1,0,0],[1,1,0],[1,1,1],.75],[[0,0,0],[0,0,1],[0,1,1],[0,1,0],.68]];
+ for(const f of F)for(const i of[0,1,2,0,2,3]){const v=f[i];a.push(X[v[0]],Y[v[1]],Z[v[2]],c[0]*f[4],c[1]*f[4],c[2]*f[4])}
+}
+function mesh(a){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,n:a.length/6}}
+function draw(m,x=0,y=0,z=0,h=0,k=1){
+ const c=Math.cos(h),s=Math.sin(h);
+ gl.uniformMatrix4fv(uM,false,[c*k,0,-s*k,0, 0,k,0,0, s*k,0,c*k,0, x,y,z,1]);
+ gl.bindBuffer(gl.ARRAY_BUFFER,m.b);
+ gl.vertexAttribPointer(aP,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,24,12);
+ gl.drawArrays(gl.TRIANGLES,0,m.n);
+}
+function camera(e,t,fov,asp=cv.width/cv.height,flip=1){
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ nm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const f=nm(sub(t,e)),r=nm(cr(f,[0,1,0])),u=cr(r,f),g=1/Math.tan(fov/2),n=.4,F=1800;
+ const V=[r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0, -dot(r,e),-dot(u,e),dot(f,e),1];
+ const P=[flip*g/asp,0,0,0, 0,g,0,0, 0,0,(F+n)/(n-F),-1, 0,0,2*F*n/(n-F),0];
+ const o=[];for(let c=0;c<4;c++)for(let w=0;w<4;w++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+w]*V[c*4+k];o[c*4+w]=s}
+ gl.uniformMatrix4fv(uV,false,o);
+}
+/* ---------- City ---------- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const G=80,N=6,END=N*G,LIM=END+14,HALF=29,CH=240;
+const HOME={x:-7,z:-40},PAGODA={x:-120,z:200},DOOR={x:-16.2,z:-40},pl={x:0,z:0,h:0},MLEN=520;
+const world=[],gr=[],chunks={};
+const at=(x,z)=>{const i=Math.floor(x/CH),j=Math.floor(z/CH),k=i+','+j;return(chunks[k]||(chunks[k]={x:(i+.5)*CH,z:(j+.5)*CH,a:[],g:[]}))};
+const B=(x,y,z,w,h,d,c)=>box(at(x,z).a,x,y,z,w,h,d,c);
+const GL=(x,y,z,w,h,d,c)=>box(at(x,z).g,x,y,z,w,h,d,c);
+const RIVER=1,R0=RIVER*G+11,R1=R0+G-22;
+const hgt=(x,z)=>(x>END&&Math.abs(z)<13)?Math.min(Math.max(0,x-END),MLEN)*.13:z>R0&&z<R1&&Math.abs(x-Math.round(x/G)*G)<12?3.2*Math.sin(Math.PI*(z-R0)/(R1-R0)):0;
+box(gr,0,-.6,0,END*2+140,1,END*2+140,[.33,.55,.3]);box(gr,0,-.95,0,8000,1,8000,[.33,.55,.3]);
+box(world,0,-.08,0,END*2+32,.1,END*2+32,[.22,.23,.26]);
+for(let i=-N;i<=N;i++)for(let s=-END+4;s<END;s+=10){
+ if(Math.abs((((s%G)+G)%G)-G/2)<HALF-2){B(i*G,-.01,s,.3,.02,4,[1,.85,.2]);B(s,-.01,i*G,4,.02,.3,[1,.85,.2])}
+}
+const cols=[[.9,.75,.6],[.75,.45,.4],[.5,.65,.8],[.85,.85,.8],[.6,.75,.6],[.95,.8,.4],[.65,.55,.75]];
+for(let i=-N;i<N;i++)for(let j=-N;j<N;j++){
+ const cx=i*G+G/2,cz=j*G+G/2,sp=(i===-1&&j===-1)?'home':(i===-2&&j===2)?'pagoda':'',park=!sp&&rnd()<.12;
+ if(j===RIVER)continue;
+ B(cx,.05,cz,HALF*2,.2,HALF*2,park?[.35,.65,.32]:[.7,.7,.68]);
+ for(let a=-1;a<=1;a+=2)for(let b=-1;b<=1;b+=2){
+  const x=cx+a*12,z=cz+b*12;
+  if(sp==='pagoda'||(sp==='home'&&a===1))continue;
+  if(park){B(x,1.5,z,.8,3,.8,[.45,.3,.18]);B(x,4,z,5,3.4,5,[.2,.5+rnd()*.2,.2]);continue}
+  const h=6+rnd()*rnd()*30,w=17+rnd()*4,c=cols[rnd()*cols.length|0];
+  B(x,h/2,z,w,h,w,c);B(x,h+.3,z,w*.9,.6,w*.9,[.3,.3,.34]);
+  for(let y=3;y<h-1;y+=3.6){B(x,y,z,w+.12,1.4,w+.12,[.18,.28,.42]);
+   if(rnd()<.55){const dx=(rnd()-.5)*w*.5;GL(x+dx,y,z,w*.4,1,w+.2,[1,.85,.45]);GL(x,y,z+dx,w+.2,1,w*.35,[1,.9,.6])}}
+ }
+ for(const[lx,lz]of[[-27,-27],[27,-27],[-27,27],[27,27],[0,-27],[0,27],[-27,0],[27,0]]){const px=cx+lx,pz=cz+lz;B(px,3,pz,.22,6,.22,[.3,.3,.33]);B(px,6.1,pz,.9,.3,.9,[.3,.3,.33]);GL(px,5.7,pz,1.6,.8,1.6,[1,.93,.6])}
+ if((i+j+12)%3===0&&!sp){const px=cx-28,pz=cz+14;B(px+1.2,3,pz,2.6,.2,4,[.2,.45,.7]);for(const dz of[-1.8,1.8])B(px+2.1,1.5,pz+dz,.15,3,.15,[.4,.4,.45]);B(px+.1,1.1,pz,.12,.9,3.6,[.85,.85,.9]);GL(px-.1,2.6,pz,.2,1.1,2,[.4,.8,1])}
+ if(sp==='home'){const hx=cx+16,hz=cz;
+  B(hx,2,hz,13,4,22,[.95,.9,.78]);B(hx,4.3,hz,14.4,.5,23.4,[.55,.12,.1]);B(hx,5.3,hz,10,1.5,21,[.7,.18,.14]);B(hx,6.2,hz,4.5,.8,20,[.72,.2,.15]);
+  B(hx+6.55,1.3,hz,.2,2.6,2,[.35,.2,.1]);GL(hx+6.6,2.4,hz-5,.3,1.3,1.8,[1,.85,.45]);GL(hx+6.6,2.4,hz+5,.3,1.3,1.8,[1,.85,.45]);
+  B(hx+10,.1,hz,6,.1,24,[.4,.7,.35]);B(hx+11,1.7,hz+9,.2,3.4,.2,[.4,.4,.45]);B(hx+11,3.3,hz+9,.15,.9,2.2,[1,.45,.75]);GL(hx+11.1,3.3,hz+9,.1,.8,2,[1,.5,.8])}
+ if(sp==='pagoda'){const gold=[1,.78,.15];
+  B(cx,.25,cz,52,.4,52,[.78,.74,.66]);let y=.45;
+  for(const[w,h,c]of[[32,2,[.92,.9,.82]],[24,2,[.96,.94,.86]],[16,3,gold],[11,6,gold],[8,8,gold],[5,10,gold],[3,9,gold]]){B(cx,y+h/2,cz,w,h,w,c);if(c===gold)GL(cx,y+h/2,cz,w+.2,h+.1,w+.2,gold);y+=h}
+  B(cx,y+2.5,cz,.7,5,.7,gold);GL(cx,y+2.5,cz,.9,5,.9,gold);
+  for(const a of[-1,1])for(const b of[-1,1]){B(cx+a*19,4,cz+b*19,3.4,7.2,3.4,gold);GL(cx+a*19,4,cz+b*19,3.6,7.3,3.6,gold)}}
+}
+box(world,0,.02,(R0+R1)/2,END*2+32,.04,R1-R0,[.15,.45,.75]);
+for(let i=-N;i<=N;i++){const x=i*G,len=(R1-R0)/24;
+ for(let k=0;k<24;k++){const z=R0+(k+.5)*len,y=hgt(x,z);
+  B(x,y-.2,z,22,.5,len+.05,[.27,.28,.31]);if(k%3===1)B(x,y+.07,z,.3,.02,len,[1,.85,.2]);
+  for(const a of[-1,1]){B(x+a*11,y+.7,z,.4,1.3,len+.05,[.85,.35,.2]);if(k%6===3){B(x+a*11,y+2.4,z,.25,3,.25,[.3,.3,.33]);GL(x+a*11,y+4,z,.7,.5,.7,[1,.95,.65])}}}
+ for(const z of[R0+14,R1-14])B(x,hgt(x,z)/2-.3,z,18,hgt(x,z)-.4,2,[.55,.55,.55]);
+}
+for(const s of[-1,1]){if(s===1){for(const q of[-1,1])box(world,END+16,.7,q*(END+28)/2,1,1.4,END+4,[.85,.2,.15])}else box(world,s*(END+16),.7,0,1,1.4,END*2+33,[.85,.2,.15]);box(world,0,.7,s*(END+16),END*2+33,1.4,1,[.85,.2,.15])}
+const stations=[[0,40,-1],[240,200,1],[-240,200,-1],[240,-280,1],[-240,-280,-1]].map(([rx,z,sd])=>({x:rx+sd*6,z,rx,sd}));
+for(const t of stations){const x=t.rx+t.sd*14;
+ box(world,t.x,0,t.z,4,.03,10,[1,.5,.05]);
+ for(const dz of[-1.6,1.6]){box(world,x,.9,t.z+dz,.9,1.8,.7,[.9,.15,.1]);box(world,x,1.35,t.z+dz,.94,.4,.74,[1,1,1])}
+ box(world,x+t.sd*1.2,2.3,t.z,.3,4.6,.3,[.8,.8,.82]);box(world,x,4.7,t.z,4,.4,7,[1,.5,.05]);
+ box(world,x,6,t.z,.4,2.2,2.4,[1,.85,.1]);
+}
+const mt=[];
+function pyr(a,x,y0,z,rad,h,rot,c,jx){
+ const ax=x+jx,ay=y0+h,P=[0,1,2,3].map(k=>[x+rad*Math.cos(rot+k*Math.PI/2),y0,z+rad*Math.sin(rot+k*Math.PI/2)]);
+ for(let k=0;k<4;k++){const sh=.5+.5*Math.max(0,Math.cos(rot+(k+.5)*Math.PI/2-2.2)),p=P[k],q=P[(k+1)%4];for(const v of[p,q,[ax,ay,z]])a.push(v[0],v[1],v[2],c[0]*sh,c[1]*sh,c[2]*sh)}
+}
+for(let k=0;k<44;k++){
+ const an=k/44*Math.PI*2+rnd()*.1,d=650+rnd()*170,x=Math.cos(an)*d,z=Math.sin(an)*d,rad=150+rnd()*120,h=130+rnd()*200,rot=rnd()*1.5,jx=(rnd()-.5)*rad*.4;
+ if(Math.abs(Math.atan2(z,x))<.3)continue;
+ pyr(mt,x,-1,z,rad,h,rot,[.24,.42,.27],jx);pyr(mt,x+jx*.55,-1+h*.55,z,rad*.45,h*.45,rot,[.5,.47,.42],jx*.45);
+}
+for(let k=0;k<30;k++){
+ const an=rnd()*Math.PI*2,d=640+rnd()*60,x=Math.cos(an)*d,z=Math.sin(an)*d,rad=70+rnd()*50,h=45+rnd()*50;
+ if(Math.abs(Math.atan2(z,x))<.3)continue;
+ pyr(mt,x,-1,z,rad,h,rnd()*1.5,[.3,.5,.3],(rnd()-.5)*rad*.3);
+}
+{const quad=(a,p,q,r2,s2,c)=>{for(const v of[p,q,r2,p,r2,s2])a.push(v[0],v[1],v[2],c[0],c[1],c[2])};
+ const hh=x=>Math.min(Math.max(0,x-END),MLEN)*.13;
+ for(let x=END;x<END+MLEN+30;x+=4){const x2=x+4,y1=hh(x),y2=hh(x2),k=((x-END)/4)|0,c=k%2?[.22,.23,.26]:[.25,.26,.29];
+  quad(world,[x,y1+.03,-10],[x2,y2+.03,-10],[x2,y2+.03,10],[x,y1+.03,10],c);
+  quad(world,[x,y1,-10],[x2,y2,-10],[x2,-.5,-10],[x,-.5,-10],[.4,.33,.22]);quad(world,[x,y1,10],[x2,y2,10],[x2,-.5,10],[x,-.5,10],[.34,.28,.2]);
+  if(k%2===0)quad(world,[x+.5,y1+.05,-.15],[x+3.5,y2+.05,-.15],[x+3.5,y2+.05,.15],[x+.5,y1+.05,.15],[1,.85,.2]);
+  for(const sd of[-1,1])box(world,x+2,(y1+y2)/2+.6,sd*10.3,4.3,1,.3,[.85,.85,.85])}
+ for(let k=0;k<8;k++)for(const sd of[-1,1]){const rad=55+rnd()*40,x=END+50+k*65+rnd()*20,z=sd*(rad+25+rnd()*40),h=35+k*9+rnd()*25;pyr(world,x,-1,z,rad,h,rnd()*1.5,[.26,.45,.28],(rnd()-.5)*rad*.3)}
+ pyr(world,END+MLEN+130,-1,0,170,210,.4,[.28,.45,.3],20);
+}
+const mtM=mesh(mt),grM=mesh(gr);
+const hb=[];box(hb,0,14,0,.5,20,.5,[1,.4,.8]);box(hb,0,.1,0,7,.08,7,[1,.4,.8]);const homeM=mesh(hb);
+const worldM=mesh(world),chunkM=Object.values(chunks).map(c=>({x:c.x,z:c.z,m:mesh(c.a),g:mesh(c.g)}));
+const CARS=[
+ {id:'sedan',name:'🚗 Mark II (ရိုးရိုးကား)',price:0,c:[.85,.1,.15],t:'sedan',k:1},
+ {id:'fit',name:'🚗 Honda Fit',price:6000,c:[.85,.86,.9],t:'hatch',k:1},
+ {id:'wish',name:'🚐 Toyota Wish',price:9000,c:[.78,.78,.82],t:'mpv',k:1},
+ {id:'hiace',name:'🚌 Hiace မီနီဘတ်စ်',price:18000,c:[.95,.95,.95],t:'minibus',k:.9},
+ {id:'van',name:'🚐 Probox',price:5000,c:[.95,.95,.95],t:'van',k:.95},
+ {id:'pickup',name:'🛻 ပစ်ကပ်',price:12000,c:[.15,.35,.75],t:'pickup',k:1.05},
+ {id:'suv',name:'🚙 Harrier SUV',price:20000,c:[.12,.12,.14],t:'suv',k:1.15},
+ {id:'truck',name:'🚚 ကုန်တင်ကား',price:25000,c:[.9,.9,.85],t:'truck',k:.9},
+ {id:'bus',name:'🚌 ဘတ်စ်ကား',price:30000,c:[.1,.55,.4],t:'bus',k:.85},
+ {id:'sport',name:'🏎️ Sport ကား',price:60000,c:[1,.45,0],t:'sport',k:1.4}];
+function carMesh(c,taxi,t='sedan',o={}){
+ const a=[],l=[],sl=[],sr=[],glass=[.15,.25,.38],blk=[.08,.08,.09];
+ const long=t==='bus'&&o.long,L=({bus:long?9.6:5.6,truck:5.4,hatch:3.9,mpv:4.5,minibus:6.2})[t]||4.2,hl=L/2,W=({bus:2.3,truck:2.1,minibus:2})[t]||1.9;
+ const S={sedan:{by:.7,bh:.65,roof:1.66},sport:{by:.6,bh:.5,roof:1.28},suv:{by:.85,bh:.85,roof:2.2},pickup:{by:.75,bh:.7,roof:1.9},van:{by:.8,bh:.75,roof:1.95},truck:{by:.9,bh:.5,roof:2.6},bus:{by:1.15,bh:1.3,roof:3.1},hatch:{by:.65,bh:.6,roof:1.55},mpv:{by:.72,bh:.7,roof:1.85},minibus:{by:.95,bh:1.2,roof:2.45}}[t];
+ const top=S.by+S.bh/2,gh=S.roof-top;
+ if(t==='truck'){
+  box(a,0,.75,0,W,.45,L,[.2,.2,.22]);
+  box(a,0,1.7,hl-.95,W,1.7,1.9,c);box(a,0,2.0,hl-.02,W-.25,.75,.06,glass);box(a,0,1.5,hl,W,.5,.08,c.map(v=>v*.8));
+  box(a,0,1.85,-.9,W+.08,1.8,L-2.5,o.cargo||[.55,.4,.25]);box(a,0,2.8,-.9,W+.12,.14,L-2.4,[.3,.3,.3]);
+ }else{
+  box(a,0,S.by,0,W,S.bh,L,c);
+  if(t==='bus'||t==='minibus'){
+   box(a,0,top+gh/2,0,W-.06,gh,L-.1,glass);const n=Math.round(L/1.2);
+   for(let k=0;k<=n;k++)box(a,0,top+gh/2,-hl+.05+k*(L-.1)/n,W,gh,.14,c);
+   box(a,0,S.roof+.1,0,W,.2,L,c);box(a,0,S.by-.15,0,W+.03,.3,L+.03,[1,1,1]);
+  }else{
+   const cz={sedan:-.3,sport:-.5,suv:-.6,pickup:.35,van:-.25,hatch:-.15,mpv:-.3}[t],cl={sedan:2.1,sport:1.5,suv:2.8,pickup:1.3,van:3.3,hatch:2.4,mpv:3}[t];
+   box(a,0,top+gh/2,cz,W-.2,gh,cl,glass);box(a,0,S.roof,cz,W-.18,.14,cl-.3,c);
+   if(t==='pickup')for(const x of[-.88,.88])box(a,x,top+.2,-1.25,.14,.4,1.7,c);
+   if(t==='sport')box(a,0,top+.35,-1.95,1.9,.1,.4,c);
+  }
+ }
+ const wz=long?[-3.3,3.3]:[-hl*.65,hl*.65],wh=t==='bus'||t==='truck'||t==='minibus'?1:.8;
+ for(const x of[-W/2,W/2])for(const z of wz)box(a,x,wh/2,z,.3,wh,wh,blk);
+ for(const x of[-.65,.65]){box(l,x,S.by+.08,hl+.01,.4,.2,.05,[1,1,.8]);box(l,x,S.by+.08,-hl-.01,.4,.2,.05,[1,.1,.1])}
+ for(const sd of[1,-1]){const arr=sd>0?sl:sr;box(arr,sd*(W/2-.1),S.by-.12,hl+.02,.2,.16,.06,[1,.6,0]);box(arr,sd*(W/2-.1),S.by-.12,-hl-.02,.2,.16,.06,[1,.6,0])}
+ if(t==='bus')box(l,0,S.roof-.45,hl+.01,1.3,.35,.05,[1,.6,0]);
+ if(taxi){box(l,0,S.roof+.24,-.35,.8,.3,.35,[1,1,1]);box(a,0,.72,0,W+.03,.14,3,[.1,.1,.1])}
+ const h=[];if(!['bus','truck','van','minibus'].includes(t))box(h,0,t==='sport'?.62:.72,hl-.55,W-.1,.12,1.1,c.map(v=>v*.88));
+ return Object.assign(mesh(a),{l:mesh(l),sL:mesh(sl),sR:mesh(sr),hood:mesh(h),eye:{hatch:1.65,mpv:1.9,minibus:2.2,bus:2.5,truck:2.75,van:2,suv:2.05,pickup:2.05,sport:1.4,sedan:1.75}[t],r:Math.max(2.7,hl+.6)});
+}
+const NPC=[
+ {t:'hatch',c:[.85,.86,.9],sp:10},{t:'van',c:[.96,.96,.96],sp:9},{t:'sedan',c:[.9,.9,.92],sp:10},{t:'bus',c:[.1,.55,.38],long:1,sp:6.5},
+ {t:'mpv',c:[.78,.78,.82],sp:9},{t:'hatch',c:[.95,.95,.95],sp:10},{t:'pickup',c:[.2,.25,.2],sp:9},{t:'van',c:[.95,.95,.95],sp:9},
+ {t:'sedan',c:[.55,.1,.12],sp:11},{t:'minibus',c:[.95,.95,.95],sp:8},{t:'truck',c:[.9,.7,.1],cargo:[.3,.4,.6],sp:7},{t:'hatch',c:[.15,.3,.6],sp:10},
+ {t:'van',c:[.8,.82,.86],sp:9},{t:'bus',c:[.2,.4,.8],long:1,sp:6},{t:'mpv',c:[.2,.2,.22],sp:9},{t:'pickup',c:[.9,.9,.9],sp:9},
+ {t:'sedan',c:[.15,.3,.6],sp:10},{t:'minibus',c:[.9,.95,.9],sp:8},{t:'truck',c:[.25,.45,.8],cargo:[.55,.4,.25],sp:7},{t:'van',c:[.96,.96,.96],sp:9}
+].map(d=>({m:carMesh(d.c,false,d.t,d),sp:d.sp}));
+const cache={},cabCache={},wbuf=gl.createBuffer(),wmesh={b:wbuf,n:0};
+function cabMesh(e){
+ return cabCache[e]||(cabCache[e]=(()=>{
+  const a=[],g=[],X=-.35,dk=[.09,.09,.1],dk2=[.15,.15,.17];
+  box(a,0,e-.62,.98,1.95,.42,.8,dk);box(a,0,e-.4,.88,1.9,.08,.6,dk2);box(a,X,e-.3,.9,.78,.1,.3,dk);box(a,X,e-.45,.74,.52,.26,.06,[.02,.03,.05]);
+  box(a,0,e-.62,.55,.34,.2,.35,dk2);
+  for(const sx of[-1,1])box(a,sx*.9,e-.02,.7,.12,1,.22,dk2);
+  box(a,0,e+.42,.5,1.95,.1,.8,dk2);box(a,0,e+.22,.9,.4,.07,.04,[.05,.05,.06]);
+  box(g,X-.1,e-.39,.7,.11,.11,.02,[.3,.85,1]);box(g,X+.1,e-.39,.7,.11,.11,.02,[1,.6,.2]);box(g,X,e-.45,.7,.06,.04,.02,[.4,1,.5]);
+  return Object.assign(mesh(a),{g:mesh(g)});
+ })());
+}
+function wheelGeo(e){
+ const a=[],X=-.35,cy=e-.3,cz=.6,R=.17,dk=[.05,.05,.06];
+ for(let k=0;k<16;k++){const t=k*Math.PI/8+wheelA;box(a,X-R*Math.sin(t),cy+R*Math.cos(t),cz,.075,.075,.06,k===0?[1,.8,.2]:dk)}
+ for(const t0 of[Math.PI/2,Math.PI*1.5,Math.PI]){const t=t0+wheelA;for(const f of[.3,.55,.8])box(a,X-R*f*Math.sin(t),cy+R*f*Math.cos(t),cz,.06,.06,.05,dk)}
+ box(a,X,cy,cz-.01,.1,.1,.07,[.12,.12,.14]);
+ for(const sd of[-1,1]){const t=sd*1.25+wheelA*.4,hx=X-R*Math.sin(t),hy=cy+R*Math.cos(t);box(a,hx,hy,cz-.03,.06,.06,.06,[.85,.62,.45]);box(a,hx,hy-.11,cz-.1,.05,.16,.05,[.12,.16,.3])}
+ gl.bindBuffer(gl.ARRAY_BUFFER,wbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);wmesh.n=a.length/6;return wmesh;
+}
+function mine(){const c=CARS.find(c=>c.id===sel)||CARS[0],tx=mode==='taxi',k=c.id+tx;return cache[k]||(cache[k]=carMesh(tx&&c.id==='sedan'?[1,.78,.05]:c.c,tx,c.t))}
+const flame=[];box(flame,0,0,0,1.1,.9,1.1,[1,.35,0]);box(flame,.3,.7,.2,.6,.8,.6,[1,.6,0]);box(flame,-.3,.5,-.3,.5,.6,.5,[1,.85,.1]);box(flame,0,1.2,0,.3,.6,.3,[1,.9,.3]);const flameM=mesh(flame);
+const smoke=[];box(smoke,0,0,0,.8,.8,.8,[.2,.2,.2]);const smokeM=mesh(smoke);
+const npcLight=(()=>{const l=[];for(const x of[-.65,.65]){box(l,x,.78,2.13,.4,.2,.05,[1,1,.8]);box(l,x,.78,-2.13,.4,.2,.05,[1,.1,.1])}return mesh(l)})();
+const npcM=[[.2,.4,.9],[.95,.95,.95],[.15,.6,.35],[.5,.5,.55],[.6,.2,.7]].map(c=>carMesh(c));
+const pedM=[[.2,.5,.9],[.95,.9,.85],[.2,.6,.3],[.9,.7,.1]].map(c=>{const a=[];for(const x of[-.14,.14])box(a,x,.4,0,.2,.8,.24,[.2,.2,.3]);box(a,0,1.15,0,.6,.75,.32,c);box(a,0,1.75,0,.38,.42,.38,[.85,.62,.45]);box(a,0,2,-.02,.42,.14,.42,[.1,.07,.05]);return mesh(a)});
+const man=[];box(man,0,.5,0,.5,1,.3,[.15,.2,.4]);box(man,0,1.4,0,.75,.85,.4,[.9,.2,.4]);box(man,0,2.1,0,.5,.5,.5,[.85,.62,.45]);const manM=mesh(man);
+const beam=[];box(beam,0,14,0,.5,20,.5,[.2,1,.4]);box(beam,0,.1,0,7,.08,7,[.2,1,.4]);const beamM=mesh(beam);
+/* ---------- State ---------- */
+const car={x:-3,z:-30,h:0,v:0,steer:0};
+let mode=null,view=0,rev=false,money=0,trips=0,job=null,msgT=0,hitT=0,npcs=[],last=0;
+const WMAX=Math.PI*2;let sel='sedan',owned=['sedan'],peds=[],hp=100,sky=0,clock=0,dayT=.33,tired=0,hunger=85,hw=false,foot=false,inside=false,mtMsg=false,tw=false,sig=0,sigT=false,blinkPh=false,resting=false,saveT=0,nightMode=0,assist=true;
+let fuel=100,warned=false;
+const key={};let gasOn=false,brkOn=false,wheelA=0,dragging=null;
+function say(t,d=3){$('msg').textContent=t;$('msg').style.display='block';msgT=d}
+function laneSpot(){
+ const road=((rnd()*11|0)-5)*G,k=(rnd()*10|0)-5,along=(k===RIVER?k+1:k)*G+G/2,side=rnd()<.5?-1:1;
+ return rnd()<.5?{x:road+side*6,z:along}:{x:along,z:road+side*6};
+}
+function newJob(){
+ let p;do p=laneSpot();while(Math.hypot(p.x-car.x,p.z-car.z)<60);
+ job={stage:0,...p};say('🙋 ခရီးသည် စောင့်နေပါတယ်။ အစိမ်းရောင်တိုင်ဆီ သွားပြီး ရပ်ပါ');
+}
+async function goFull(){
+ const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!f)return false;
+ try{if(!(document.fullscreenElement||document.webkitFullscreenElement))await f.call(el,{navigationUI:'hide'})}catch(e){return false}
+ try{await screen.orientation.lock('landscape')}catch(e){}
+ return true;
+}
+$('full').onclick=async()=>{if(!await goFull())say('ဒီ browser မှာ အပြည့်စခရင် မရပါ။ Chrome နဲ့ ဖွင့်ပါ',4)};
+function start(m){
+ goFull();document.body.classList.add('play');foot=false;inside=false;document.body.classList.remove('foot');$('inside').style.display='none';
+ mode=m;Object.assign(car,{x:-6,z:-40,h:0,v:0,steer:0});hp=100;trips=0;rev=want=false;gear=1;gearUI();transUI();fuel=100;warned=false;job=null;
+ npcs=[];for(let i=0;i<60;i++){
+  const axis=i%2,road=((i%11)-5)*G,dir=(i>>1)%2?1:-1,h=axis?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI);
+  let pos=-END+((i*197)%(END*2));if(Math.hypot(road,pos+40)<40)pos+=100;
+  npcs.push({axis,road,dir,h,pos,v:0,max:NPC[i%NPC.length].sp*(.8+rnd()*.4),m:NPC[i%NPC.length].m,x:0,z:0});
+  place(npcs[i]);
+ }
+ peds=[];for(let i=0;i<500;i++){let bx=(rnd()*N*2|0)-N,bz=(rnd()*N*2|0)-N;if(bz===RIVER)bz++;
+  peds.push({cx:bx*G+G/2,cz:bz*G+G/2,side:rnd()*4|0,t:rnd()*52-26,v:(rnd()<.5?-1:1)*(1+rnd()),m:rnd()*4|0,x:0,z:0,h:0})}
+ $('menu').style.display='none';audio();
+ if(m==='taxi')newJob();else say('🚗 လွတ်လပ်စွာ မောင်းနိုင်ပါပြီ');
+}
+function place(n){
+ const off=4.8,rx=-Math.cos(n.h)*off,rz=Math.sin(n.h)*off;
+ n.x=(n.axis?n.pos:n.road)+rx;n.z=(n.axis?n.road:n.pos)+rz;
+}
+function save(){try{localStorage.setItem('rdc',JSON.stringify({money,owned,sel,nightMode,assist}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('rdc'));if(d){money=d.money||0;owned=d.owned||owned;sel=d.sel||sel;nightMode=d.nightMode||0;assist=d.assist!==false}}catch(e){}
+const flames=(x,y,z)=>{gl.uniform1f(uE,1);draw(flameM,x,y+1.2,z,clock*3,.85+.3*Math.random());gl.uniform1f(uE,0);for(let i=0;i<4;i++){const t=(clock*.7+i/4)%1;draw(smokeM,x+t*1.5,y+2.5+t*4,z,t*3,.5+t)}};
+function garage(){
+ $('money').textContent='💰 '+money+' ကျပ်';
+ $('cars').innerHTML='';
+ for(const c of CARS){const b=document.createElement('button'),have=owned.includes(c.id);b.className='alt';
+  b.textContent=c.name+(sel===c.id?' ✅':have?' — ရွေးမယ်':' — '+c.price+' ကျပ်');
+  b.onclick=()=>{if(!have){if(money<c.price){$('money').textContent='ပိုက်ဆံ မလောက်သေးပါ။ Taxi မောင်းပြီး စုပါ (💰 '+money+')';return}money-=c.price;owned.push(c.id)}sel=c.id;save();garage()};
+  $('cars').appendChild(b)}
+}
+$('mShop').onclick=()=>{garage();$('shop').style.display='flex'};
+$('back').onclick=()=>$('shop').style.display='none';
+const NIGHT=['🌗 အလိုလို','☀️ နေ့','🌙 ည'];
+function setLabels(){$('night').textContent=NIGHT[nightMode];$('assist').textContent=(assist?'✅':'⬜')+' မောင်းရလွယ်'}
+let lamp=true;
+const lampUI=()=>$('lamp').className=lamp?'on':'';
+$('lamp').onclick=()=>{lamp=!lamp;lampUI();say(lamp?'💡 ကားမီး ဖွင့်ထားပါတယ်':'ကားမီး ပိတ်ထားပါတယ်',1.5)};
+lampUI();
+$('night').onclick=()=>{nightMode=(nightMode+1)%3;setLabels();save()};
+$('assist').onclick=()=>{assist=!assist;setLabels();save()};
+setLabels();
+/* ---------- Sound ---------- */
+let ac,osc,eg,filt;
+function audio(){
+ setTimeout(()=>ac&&loadSounds(),0);
+ try{
+  if(ac){ac.resume();return}
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  const sr=ac.sampleRate,buf=ac.createBuffer(1,sr,sr),o=buf.getChannelData(0),cyl=[1,.72,.9,.64];
+  for(let p=0;p<50;p++){const at=p*sr/50+(Math.random()-.5)*sr*.0012,A=cyl[p%4]*(.9+Math.random()*.2);
+   for(let i=0;i<sr*.045;i++){const t=i/sr,j=(Math.round(at)+i+sr)%sr;
+    o[j]+=A*(Math.sin(6.283*85*t)*Math.exp(-t*70)+.55*Math.sin(6.283*190*t)*Math.exp(-t*110)+.3*Math.sin(6.283*520*t)*Math.exp(-t*220)+(Math.random()-.5)*.7*Math.exp(-t*260))}}
+  let mx=0;for(const v of o)mx=Math.max(mx,Math.abs(v));for(let i=0;i<sr;i++)o[i]=Math.tanh(o[i]/mx*2.2);
+  osc=ac.createBufferSource();osc.buffer=buf;osc.loop=true;eg=ac.createGain();filt=ac.createBiquadFilter();filt.type='lowpass';filt.frequency.value=1500;eg.gain.value=0;
+  const comp=ac.createDynamicsCompressor();osc.connect(filt);filt.connect(eg);eg.connect(comp);comp.connect(ac.destination);osc.start();
+ }catch(e){}
+}
+function beep(f,d,v=.15){
+ if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;
+ g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+ o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+}
+const atStation=()=>Math.abs(car.v)<1&&stations.some(t=>Math.hypot(car.x-t.x,car.z-t.z)<8);
+const atHome=()=>(Math.hypot(car.x-HOME.x,car.z-HOME.z)<9||(car.x>-18&&car.x<-9&&Math.abs(car.z+40)<13))&&Math.abs(car.v)<1;
+const tstr=()=>{const m=Math.floor(dayT*1440);return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function rest(force){
+ if(resting||!force)return;resting=true;car.v=0;$('fade').style.opacity=1;
+ setTimeout(()=>{dayT=6.5/24;tired=0;save();$('fade').style.opacity=0;resting=false;say('🌅 မနက် ၆:၃၀ ပါ။ အနားယူပြီး လန်းဆန်းသွားပါပြီ',4)},1800);
+}
+function solidP(x,z){
+ if(x>END+14&&Math.abs(z)<11)return x>END+MLEN+30;
+ if(Math.abs(x)>LIM||Math.abs(z)>LIM)return true;
+ if(Math.abs(x)<END&&Math.abs(z)<END){const bx=Math.floor(x/G)*G+G/2,bz=Math.floor(z/G)*G+G/2,hm=bx===-40&&bz===-40;
+  if(Math.abs(x-(hm?-43:bx))<(hm?26.4:HALF+.4)&&Math.abs(z-bz)<HALF+.4)return true}
+ if(z>R0&&z<R1&&Math.abs(x-Math.round(x/G)*G)>=12)return true;
+ return false;
+}
+function footMove(dt,g,b){
+ pl.h-=wheelA/WMAX*2.4*dt;
+ const fw=(g?1:0)-(b?.7:0)-joy.y,st=joy.x;
+ if(Math.abs(fw)<.02&&Math.abs(st)<.02)return;
+ const sp=4.5,sx=Math.sin(pl.h),sz=Math.cos(pl.h),dx=(sx*fw-sz*st)*sp*dt,dz=(sz*fw+sx*st)*sp*dt;
+ if(!solidP(pl.x+dx,pl.z))pl.x+=dx;if(!solidP(pl.x,pl.z+dz))pl.z+=dz;
+}
+function setSig(v){sig=sig===v?0:v;sigT=false;beep(1800,.03,.08)}
+function refuel(){
+ if(hp<=0){money-=2000;hp=100;save();return say('🔧 ပြင်ပြီးပါပြီ (-2000 ကျပ်)')}
+ const station=atStation();if(!station&&fuel>0)return;
+ const add=station?100-fuel:25,cost=mode==='taxi'?(station?Math.ceil(add)*10:1000):0;
+ if(add<1)return say('⛽ ဆီ ပြည့်နေပါပြီ',2);
+ money-=cost;fuel+=add;warned=fuel<=20;beep(700,.15);
+ say(`⛽ ဆီဖြည့်ပြီးပါပြီ${cost?' (-'+cost+' ကျပ်)':''}`);
+}
+$('fill').onclick=refuel;const joy={x:0,y:0};
+{const el=$('joy'),k=$('jk');let id=null;
+ const set=e=>{const b=el.getBoundingClientRect(),R=b.width/2;let x=(e.clientX-b.left-R)/R,y=(e.clientY-b.top-R)/R;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}joy.x=x;joy.y=y;k.style.transform=`translate(${x*R*.5}px,${y*R*.5}px)`};
+ el.onpointerdown=e=>{id=e.pointerId;el.setPointerCapture(id);set(e)};
+ el.onpointermove=e=>{if(e.pointerId===id)set(e)};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId!==id)return;id=null;joy.x=joy.y=0;k.style.transform=''}}
+{const el=$('look');let id=null,lx=0;
+ el.onpointerdown=e=>{id=e.pointerId;lx=e.clientX;el.setPointerCapture(id)};
+ el.onpointermove=e=>{if(e.pointerId!==id)return;pl.h-=(e.clientX-lx)*.006;lx=e.clientX};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===id)id=null}}
+$('exit').onclick=()=>{foot=true;pl.x=car.x-Math.cos(car.h)*2.4;pl.z=car.z+Math.sin(car.h)*2.4;pl.h=car.h;gasOn=false;wheelA=0;document.body.classList.add('foot');say('🚶 ဘယ်ဘက် joystick နဲ့ လျှောက်ပါ၊ ညာဘက်ကို ပွတ်ဆွဲပြီး ကြည့်ပါ',4)};
+$('enter').onclick=()=>{foot=false;wheelA=0;document.body.classList.remove('foot')};
+$('door').onclick=()=>{inside=true;$('inside').style.display='flex'};
+$('inOut').onclick=()=>{inside=false;$('inside').style.display='none'};
+$('inSleep').onclick=()=>{inside=false;$('inside').style.display='none';rest(true)};
+$('sgL').onclick=()=>setSig(-1);$('sgR').onclick=()=>setSig(1);$('sgH').onclick=()=>setSig(2);
+/* horn: held while pressed. Own recordings (engine / horn) replace the synth sounds. */
+const snd={engine:null,horn:null};let hornNodes=null,engSrc=null,wheelHorn=false;
+function hornOn(){
+ audio();if(!ac||hornNodes)return;
+ const t=ac.currentTime,g=ac.createGain(),src=[];
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(snd.horn?1:.7,t+.02);g.connect(ac.destination);
+ if(snd.horn){const o=ac.createBufferSource();o.buffer=snd.horn;o.loop=true;o.connect(g);src.push(o)}
+ else{
+  const sh=ac.createWaveShaper(),curve=new Float32Array(1024);for(let i=0;i<1024;i++)curve[i]=Math.tanh((i/512-1)*3);sh.curve=curve;
+  const bz=ac.createGain();bz.gain.value=.75;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=118;lg.gain.value=.25;lfo.connect(lg);lg.connect(bz.gain);src.push(lfo);
+  sh.connect(bz);let nd=bz;
+  for(const[f,q,gn]of[[950,1.1,8],[2100,1.4,8],[3300,1.6,5]]){const pk=ac.createBiquadFilter();pk.type='peaking';pk.frequency.value=f;pk.Q.value=q;pk.gain.value=gn;nd.connect(pk);nd=pk}
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;nd.connect(lp);lp.connect(g);
+  for(const[f,gn]of[[420,.34],[423.5,.22],[528,.34],[531,.2],[840,.08]]){const o=ac.createOscillator(),v=ac.createGain();o.type=f>800?'square':'sawtooth';o.frequency.value=f;v.gain.value=gn;o.connect(v);v.connect(sh);src.push(o)}
+ }
+ src.forEach(o=>o.start());hornNodes={g,src,t};
+}
+function hornOff(){
+ if(!hornNodes)return;const{g,src,t}=hornNodes;hornNodes=null;
+ const end=Math.max(ac.currentTime,t+.18);g.gain.setValueAtTime(g.gain.value||.5,end);g.gain.linearRampToValueAtTime(0,end+.06);src.forEach(o=>o.stop(end+.08));
+}
+function useEngine(){
+ if(!ac||!snd.engine||engSrc===snd.engine)return;
+ const n=ac.createBufferSource();n.buffer=engSrc=snd.engine;n.loop=true;osc.stop();osc.disconnect();n.connect(filt);n.start();osc=n;
+}
+const store=mode=>new Promise((ok,no)=>{const q=indexedDB.open('rdcSnd',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onerror=no;q.onsuccess=()=>ok(q.result.transaction('s',mode).objectStore('s'))});
+const decode=bytes=>new Promise((ok,no)=>ac.decodeAudioData(bytes.slice(0),ok,no));
+let sndLoaded=false;
+async function loadSounds(){
+ if(sndLoaded)return;sndLoaded=true;
+ for(const k of['engine','horn'])try{const st=await store('readonly');const q=st.get(k);q.onsuccess=async()=>{if(q.result){snd[k]=await decode(q.result);if(k==='engine')useEngine()}}}catch(e){}
+}
+async function pickSound(k,file){
+ if(!file)return;audio();
+ try{
+  if(file.size>5e6)return say('ဖိုင် ကြီးလွန်းပါတယ် (5MB အောက်)',3);
+  const bytes=await file.arrayBuffer();snd[k]=await decode(bytes);if(k==='engine')useEngine();
+  try{(await store('readwrite')).put(bytes,k)}catch(e){}
+  say('✅ အသံဖိုင် ထည့်ပြီးပါပြီ',2);
+ }catch(e){say('ဒီအသံဖိုင်ကို ဖွင့်လို့မရပါ',3)}
+}
+for(const k of['engine','horn'])$('f_'+k).onchange=e=>{pickSound(k,e.target.files[0]);e.target.value=''};
+$('sndReset').onclick=async()=>{try{const st=await store('readwrite');st.clear()}catch(e){}location.reload()};
+/* ---------- Input ---------- */
+function hold(el,set){
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);set(true)};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>set(false);
+}
+hold($('gas'),v=>gasOn=v);hold($('brk'),v=>brkOn=v);
+const wh=$('wheel'),ang=e=>{const r=wh.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+wh.onpointerdown=e=>{wh.setPointerCapture(e.pointerId);const b=wh.getBoundingClientRect();
+ if(Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<b.width*.2){wheelHorn=true;$('hub').setAttribute('fill','#ffd23f');hornOn();return}
+ dragging=ang(e)};
+const hubUp=()=>{dragging=null;if(wheelHorn){wheelHorn=false;$('hub').setAttribute('fill','#2b2f38');hornOff()}};
+wh.onpointermove=e=>{if(dragging===null)return;const a=ang(e);let d=a-dragging;d=Math.atan2(Math.sin(d),Math.cos(d));dragging=a;wheelA=Math.max(-WMAX,Math.min(WMAX,wheelA+d))};
+wh.onpointerup=wh.onpointercancel=wh.onlostpointercapture=hubUp;
+let want=false;
+function gearUI(){$('gD').className=want?'':'on';$('gR').className=want?'on':''}
+function setGear(r){want=r;gearUI();if(Math.abs(car.v)<3){rev=want;car.v=0}}
+function toggleGear(){setGear(!want)}
+let manual=false,gear=1;
+const TOP=[0,8.5,15,22,29,36,42],ACC=[0,8,6,4.5,3.2,2.4,1.8];
+try{manual=localStorage.getItem('manual')==='1'}catch(e){}
+const SLOT={'-1':[20,30],0:[80,70],1:[60,30],2:[60,110],3:[100,30],4:[100,110],5:[140,30],6:[140,110]},hbx=$('hbox');
+let held=false,kx=60,ky=30;
+function knob(x,y){kx=x;ky=y;$('knob').setAttribute('transform',`translate(${x} ${y})`)}
+function transUI(){
+ document.body.classList.toggle('manual',manual);$('trans').textContent=manual?'⚙️ Manual':'⚙️ Auto';
+ if(!held)knob(...SLOT[gear]);$('ktxt').textContent=gear<0?'R':gear||'N';
+}
+function shiftTo(n){
+ if((n<0&&car.v>3)||(n>0&&car.v<-3))return say('ဂီယာပြောင်းဖို့ ကားကို အရင်ရပ်ပါ',2);
+ gear=n;if(n)rev=want=n<0;gearUI();transUI();beep(160,.06,.1);
+}
+function dragKnob(e){
+ const b=hbx.getBoundingClientRect(),x=(e.clientX-b.left)*160/b.width,y=(e.clientY-b.top)*140/b.height;
+ const col=Math.max(20,Math.min(140,Math.round((x-20)/40)*40+20));
+ if(Math.abs(y-70)<18)knob(Math.max(20,Math.min(140,x)),70);else knob(col,Math.max(30,Math.min(col===20?70:110,y)));
+}
+hbx.onpointerdown=e=>{held=true;hbx.setPointerCapture(e.pointerId);dragKnob(e)};
+hbx.onpointermove=e=>{if(held)dragKnob(e)};
+hbx.onpointerup=()=>{
+ if(!held)return;held=false;
+ const c=Math.round((kx-20)/40),n=Math.abs(ky-70)<20?0:c===0?-1:ky<70?c*2-1:c*2;
+ if(n!==gear)shiftTo(n);transUI();
+};
+hbx.onpointercancel=()=>{held=false;transUI()};
+$('trans').onclick=()=>{
+ if(Math.abs(car.v)>1)return say('Auto / Manual ပြောင်းဖို့ ကားကို အရင်ရပ်ပါ',2);
+ manual=!manual;gear=rev?-1:1;want=rev;transUI();try{localStorage.setItem('manual',manual?'1':'0')}catch(e){}
+ say(manual?'⚙️ Manual: 1 နဲ့ စထွက်ပြီး အရှိန်ရရင် ဂီယာတင်ပါ':'⚙️ Auto: D / R',3);
+};
+transUI();
+$('gD').onclick=()=>setGear(false);$('gR').onclick=()=>setGear(true);
+$('cam').onclick=()=>view=(view+1)%3;
+$('home').onclick=()=>{save();$('panel').classList.remove('open');document.body.classList.remove('play');mode=null;gasOn=brkOn=false;$('menu').style.display='flex'};
+$('mTaxi').onclick=()=>start('taxi');$('mFree').onclick=()=>start('free');
+onkeydown=e=>{key[e.code]=true;if(!mode)return;if(e.code==='KeyC')view=(view+1)%3;if(e.code==='KeyR')manual?shiftTo(-1):toggleGear();if(manual&&/^Digit[0-6]$/.test(e.code))shiftTo(+e.code[5]);if(e.code==='KeyF')refuel();if(e.code==='KeyQ')setSig(-1);if(e.code==='KeyE')setSig(1);if(e.code==='KeyZ')setSig(2);if(e.code==='KeyL')$('lamp').onclick();if(e.code==='KeyH'&&!e.repeat)hornOn();if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault()};
+onkeyup=e=>{key[e.code]=false;if(e.code==='KeyH')hornOff()};
+onblur=()=>{for(const k in key)key[k]=false;gasOn=brkOn=false};
+oncontextmenu=e=>e.preventDefault();
+/* ---------- Update ---------- */
+function crash(){
+ if(hitT<=0&&Math.abs(car.v)>2){
+  beep(70,.3,.3);navigator.vibrate&&navigator.vibrate(120);
+  if(job&&job.stage===1){job.fare=Math.max(500,job.fare-300);say('💥 တိုက်မိပြီ! ကားခ ၃၀၀ လျော့သွားပါပြီ',2)}else say('💥 သတိထားမောင်းပါ!',2);
+  hitT=1;
+ }
+}
+function update(dt){
+ const kl=key.ArrowLeft||key.KeyA,kr=key.ArrowRight||key.KeyD,gas0=gasOn||key.ArrowUp||key.KeyW,brake0=brkOn||key.ArrowDown||key.KeyS||key.Space,gas=gas0&&!foot,brake=brake0||foot;
+ if(foot)footMove(dt,gas0,brake0);
+ if(kl||kr)wheelA+=((kr?1:0)-(kl?1:0))*7*dt;else if(dragging===null)wheelA*=Math.pow(.02,dt);
+ wheelA=Math.max(-WMAX,Math.min(WMAX,wheelA));
+ let s=Math.abs(car.v);const K=(CARS.find(c=>c.id===sel)||CARS[0]).k;clock+=dt;dayT=(dayT+dt/900)%1;if(s>1)tired=Math.min(100,tired+dt*.1);saveT+=dt;if(saveT>3){saveT=0;save()}
+ const shifting=!manual&&want!==rev;
+ if(shifting&&s<.5){rev=want;s=0}
+ if(gas&&!brake&&!shifting&&fuel>0&&hp>0&&!resting){
+  if(!manual)s+=(rev?4:9)*K*Math.max(0,1-s/(rev?9:36*K))*dt;
+  else if(gear){
+   const top=gear<0?8:TOP[gear]*K,low=gear>1?TOP[gear-1]*K*.6:0;
+   if(s<top)s+=(gear<0?4:ACC[gear])*K*(low&&s<low?.15+.85*s/low:1)*Math.min(1,(top-s)/2)*dt+Math.min(.5+s*s*.004,(top-s)/dt)*dt;
+  }
+ }
+ if(manual&&gear>0&&s>TOP[gear]*K+.5)s-=6*dt;
+ s-=((brake||shifting?18:0)+.5+s*s*.004)*dt;
+ {const gd=(hgt(car.x+Math.sin(car.h)*3,car.z+Math.cos(car.h)*3)-hgt(car.x,car.z))/3;s-=gd*(rev?-1:1)*7*dt}
+ s=Math.max(0,s);car.v=s*(rev?-1:1);
+ car.steer=wheelA/WMAX*.6/(1+s*.045);
+ car.h-=car.v/2.7*Math.tan(car.steer)*dt;
+ if(assist&&Math.abs(wheelA)<.25&&s>1){const q=Math.PI/2,d=Math.round(car.h/q)*q-car.h;if(Math.abs(d)<.45)car.h+=d*Math.min(1,dt*1.5)}
+ car.x+=Math.sin(car.h)*car.v*dt;car.z+=Math.cos(car.h)*car.v*dt;
+ // two collision points (front and rear): slide along walls instead of stopping
+ const bump=()=>{const first=hitT<=0;crash();if(first)car.v*=.85};
+ const turnTo=(a)=>{const d=Math.atan2(Math.sin(a-car.h),Math.cos(a-car.h));car.h+=d*Math.min(1,dt*5)};
+ const slide=alongZ=>turnTo(alongZ?(Math.cos(car.h)>=0?0:Math.PI):(Math.sin(car.h)>=0?Math.PI/2:-Math.PI/2));
+ for(const o of[1.3,-1.3]){
+  const px=car.x+Math.sin(car.h)*o,pz=car.z+Math.cos(car.h)*o;
+  const bx=Math.floor(px/G)*G+G/2,bz=Math.floor(pz/G)*G+G/2,hm=bx===-40&&bz===-40,dx=px-(hm?-43:bx),dz=pz-bz,R=HALF+1,Rx=hm?27:R;
+  if(Math.abs(px)<END&&Math.abs(pz)<END&&Math.abs(dx)<Rx&&Math.abs(dz)<R){
+   bump();const sideX=Math.abs(dx)/Rx>Math.abs(dz)/R;
+   if(sideX)car.x+=(Math.sign(dx)||1)*Rx-dx;else car.z+=(Math.sign(dz)||1)*R-dz;
+   slide(sideX);
+  }
+ }
+ if(car.x>LIM){
+  if(Math.abs(car.z)>10.6){bump();if(car.x<END+30){car.x=LIM;slide(true)}else{car.z=Math.sign(car.z)*10.6;slide(false)}}
+  if(car.x>END+MLEN+30){car.x=END+MLEN+30;car.v*=.5}
+  if(car.x>END+MLEN-10&&!mtMsg){mtMsg=true;say('⛰️ တောင်ထိပ်ကို ရောက်ပါပြီ။ ရှုခင်း လှပါတယ်',4)}
+ }else if(car.x<END)mtMsg=false;
+ if(car.x<-LIM||Math.abs(car.z)>LIM){bump();const sideX=Math.abs(car.x)>LIM;car.x=Math.max(-LIM,Math.min(LIM,car.x));car.z=Math.max(-LIM,Math.min(LIM,car.z));slide(sideX)}
+ for(const n of npcs){
+  if(n.fire>0){n.fire-=dt;n.v=0;if(n.fire<=0){n.pos=((n.pos+END*2)%(END*2))-END;n.ghost=3;place(n)}}
+  const fx=Math.sin(n.h),fz=Math.cos(n.h);
+  const ahead=(x,z)=>{const dx=x-n.x,dz=z-n.z,f=dx*fx+dz*fz;return f>0&&f<11&&Math.abs(dx*fz-dz*fx)<2.2};
+  const stop=ahead(car.x,car.z)||npcs.some(o=>o!==n&&o.h===n.h&&ahead(o.x,o.z));
+  n.v+=((stop||n.fire>0?0:n.max)-n.v)*Math.min(1,dt*(stop?5:1));
+  n.pos+=n.dir*n.v*dt;if(Math.abs(n.pos)>END+6)n.pos=-n.dir*(END+6);place(n);
+  const dx=car.x-n.x,dz=car.z-n.z,d=Math.hypot(dx,dz);
+  n.ghost=(n.ghost||0)-dt;
+  if(d<n.m.r&&n.ghost<=0){
+   if(Math.abs(car.v)>7){n.fire=8;hp=Math.max(0,hp-25);bump();n.ghost=9;beep(45,.8,.5);say(hp>0?'🔥 ကားချင်းတိုက်ပြီး မီးလောင်ပါပြီ! ကားအခြေအနေ '+hp+'%':'🔥 ကိုယ့်ကား မီးလောင်ပါပြီ! 🔧 ပြင်မယ် ကို နှိပ်ပါ',3);if(hp<=0)car.v=0}
+   else{bump();n.ghost=2.5}
+  }
+ }
+ for(const q of peds){q.t+=q.v*dt;if(Math.abs(q.t)>27)q.v=-q.v;const o=27.5,a=q.side;q.x=q.cx+(a<2?q.t:a===2?o:-o);q.z=q.cz+(a===0?o:a===1?-o:q.t);q.h=a<2?(q.v>0?Math.PI/2:-Math.PI/2):(q.v>0?0:Math.PI)}
+ {const ph=Math.floor(clock*3)%2===0;if(sig&&ph!==blinkPh)beep(ph?2200:1600,.025,.06);blinkPh=ph}
+ if(sig===1||sig===-1){const tn=wheelA*sig;if(tn>1.2)sigT=true;if(sigT&&tn<.25){sig=0;sigT=false}}
+ if(tired>=75&&!tw){tw=true;say('😴 ပင်ပန်းလာပါပြီ။ အိမ် (မြေပုံက ပန်းရောင်) ပြန်ပြီး အနားယူပါ',5)}if(tired<60)tw=false;
+ fuel=Math.max(0,fuel-(.05+s*.012+(gas&&s>0?.1:0))*dt);
+ if(fuel<=20&&!warned){warned=true;beep(600,.4);say('⛽ ဆီနည်းနေပါပြီ။ မြေပုံက လိမ္မော်ရောင် ဆီဆိုင်ကို သွားပါ',4)}
+ if(job){
+  const d=Math.hypot(car.x-job.x,car.z-job.z);
+  if(d<6&&Math.abs(car.v)<1){
+   if(job.stage===0){
+    let p;do p=laneSpot();while(Math.hypot(p.x-car.x,p.z-car.z)<100);
+    const dist=Math.abs(p.x-car.x)+Math.abs(p.z-car.z);
+    job={stage:1,...p,fare:Math.round(1000+dist*10),time:Math.round(dist/7+20)};
+    beep(880,.2);say('👍 ခရီးသည် တက်ပြီ။ ပို့ရမယ့်နေရာကို သွားပါ');
+   }else{
+    const tip=job.time>0?500:0;money+=job.fare+tip;trips++;save();beep(988,.15);setTimeout(()=>beep(1319,.3),150);
+    const t=`✅ ရောက်ပြီ! +${job.fare+tip} ကျပ်${tip?' (အချိန်မီ ဘောက်ဆူးပါ)':''}`;newJob();say(t);
+   }
+  }
+  if(job.stage===1)job.time-=dt;
+ }
+ if(ac){
+  const on=fuel>0?1:0;const gr=s%9/9,rpm=gear?Math.min(1.1,s/(gear<0?8:TOP[gear])):gas?.8:0,f=manual?45+rpm*95+(gas?8:0):45+gr*55+Math.min(3,s/9|0)*14+(gas?8:0);
+  osc.playbackRate.setTargetAtTime(engSrc?.8+(f-45)/110:.55+(f-45)/62,ac.currentTime,.07);
+  filt.frequency.setTargetAtTime(gas?3800:1600,ac.currentTime,.1);
+  eg.gain.setTargetAtTime(on*(gas?.9:.55),ac.currentTime,.1);
+ }
+ hitT-=dt;msgT-=dt;if(msgT<=0)$('msg').style.display='none';
+}
+/* ---------- Render ---------- */
+const mc=$('map').getContext('2d');
+function minimap(){
+ const k=220/(END*2+40),P=v=>110-v*k; // screen right = -x, screen up = +z
+ mc.fillStyle='#2e3d2e';mc.fillRect(0,0,220,220);mc.strokeStyle='#999';mc.lineWidth=3;
+ for(let i=-N;i<=N;i++){mc.beginPath();mc.moveTo(P(i*G),P(END));mc.lineTo(P(i*G),P(-END));mc.moveTo(P(END),P(i*G));mc.lineTo(P(-END),P(i*G));mc.stroke()}
+ mc.fillStyle='#ff8a00';for(const t of stations)mc.fillRect(P(t.x)-7,P(t.z)-7,14,14);
+ mc.fillStyle='#fff';mc.fillText('⛰',P(END-14),P(0)+4);mc.fillStyle='#ff6ec7';mc.fillRect(P(HOME.x)-8,P(HOME.z)-8,16,16);mc.fillStyle='#ffd23f';mc.beginPath();mc.arc(P(PAGODA.x),P(PAGODA.z),7,0,7);mc.fill();
+ if(job){mc.fillStyle='#2f6';mc.beginPath();mc.arc(P(job.x),P(job.z),9,0,7);mc.fill()}
+ mc.save();mc.translate(P(car.x),P(car.z));mc.rotate(-car.h);mc.fillStyle='#ff3b30';mc.strokeStyle='#fff';mc.lineWidth=2;
+ mc.beginPath();mc.moveTo(0,-13);mc.lineTo(8,9);mc.lineTo(-8,9);mc.closePath();mc.fill();mc.stroke();mc.restore();
+}
+const mirOn={ml:true,mb:true,mr:true},mirName={ml:'ဘယ်မှန်',mb:'အလယ်မှန်',mr:'ညာမှန်'};
+try{Object.assign(mirOn,JSON.parse(localStorage.getItem('mirrors')))}catch(e){}
+function mirLabel(k){const e=$('t_'+k);e.textContent=(mirOn[k]?'✅ ':'⬜ ')+mirName[k]}
+for(const k in mirOn){mirLabel(k);$('t_'+k).onclick=()=>{mirOn[k]=!mirOn[k];mirLabel(k);try{localStorage.setItem('mirrors',JSON.stringify(mirOn))}catch(e){}}}
+$('opt').onclick=()=>$('panel').classList.toggle('open');$('close').onclick=()=>$('panel').classList.remove('open');
+function scene(self,hood){
+ gl.uniform1f(uN,sky);gl.uniform4f(uL,car.x,car.z,lamp?Math.sin(car.h):0,lamp?Math.cos(car.h):0);gl.uniform1f(uE,0);
+ const near=chunkM.filter(c=>Math.hypot(c.x-car.x,c.z-car.z)<520),cars=npcs.filter(n=>Math.hypot(n.x-car.x,n.z-car.z)<300);
+ gl.uniform1f(uF,8);draw(grM);draw(mtM);gl.uniform1f(uF,4);
+ draw(worldM);
+ for(const c of near)draw(c.m);
+ for(const n of cars)draw(n.m,n.x,hgt(n.x,n.z),n.z,n.h);
+ for(const q of peds)if(Math.abs(q.x-car.x)<110&&Math.abs(q.z-car.z)<110)draw(pedM[q.m],q.x,.15+Math.abs(Math.sin(clock*6+q.t))*.08,q.z,q.h);
+ const m=mine(),y=hgt(car.x,car.z);
+ if(self)draw(m,car.x,y,car.z,car.h);if(hood)draw(m.hood,car.x,y,car.z,car.h);
+ if(hood&&cv.width>cv.height*1.2){const cm=cabMesh(m.eye);draw(cm,car.x,y,car.z,car.h);draw(wheelGeo(m.eye),car.x,y,car.z,car.h);gl.uniform1f(uE,1);draw(cm.g,car.x,y,car.z,car.h);gl.uniform1f(uE,0)}
+ gl.uniform1f(uE,1);
+ if(sky>.45){for(const c of near)draw(c.g)}
+ for(const n of cars)if(sky>.3)draw(n.m.l,n.x,hgt(n.x,n.z),n.z,n.h);
+ if(self){gl.uniform1f(uE,lamp?1:0);draw(m.l,car.x,y,car.z,car.h);gl.uniform1f(uE,1);
+  if(sig&&Math.floor(clock*3)%2===0){if(sig===-1||sig===2)draw(m.sL,car.x,y,car.z,car.h);if(sig===1||sig===2)draw(m.sR,car.x,y,car.z,car.h)}}
+ draw(homeM,HOME.x,hgt(HOME.x,HOME.z),HOME.z);
+ if(job){draw(beamM,job.x,hgt(job.x,job.z),job.z);if(job.stage===0)draw(manM,job.x,hgt(job.x,job.z),job.z,Math.atan2(car.x-job.x,car.z-job.z))}
+ gl.uniform1f(uE,0);
+ for(const n of cars)if(n.fire>0)flames(n.x,hgt(n.x,n.z),n.z);
+ if(hp<=0)flames(car.x+Math.sin(car.h)*(hood?3:1.5),y-(hood?.8:0),car.z+Math.cos(car.h)*(hood?3:1.5));
+}
+const clearSky=()=>gl.clearColor(.62-.58*sky,.78-.72*sky,.92-.78*sky,1);
+function mirrors(d){
+ const fx=Math.sin(car.h),fz=Math.cos(car.h),lx=Math.cos(car.h),lz=-Math.sin(car.h);
+ gl.enable(gl.SCISSOR_TEST);
+ // id, sideways offset (+ = car's left), forward offset, outward aim
+ for(const[id,side,fwd,out]of[['mb',0,-.4,0],['ml',1.25,.7,.22],['mr',-1.25,.7,-.22]]){
+  const el=$(id),on=mirOn[id]&&!!mode&&!foot;el.style.display=on?'block':'none';if(!on)continue;
+  const b=el.getBoundingClientRect(),w=b.width*d|0,h=b.height*d|0,x=b.left*d|0,y=cv.height-(b.top*d|0)-h;
+  gl.viewport(x,y,w,h);gl.scissor(x,y,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const ex=car.x+lx*side+fx*fwd,ez=car.z+lz*side+fz*fwd;
+  const gy=hgt(car.x,car.z);camera([ex,(side?1.35:2)+gy,ez],[ex-fx*10+lx*out*10,(side?.7:1.3)+gy,ez-fz*10+lz*out*10],side?.85:.6,w/h,-1);
+  scene(!!side);
+ }
+ gl.disable(gl.SCISSOR_TEST);
+}
+function render(){
+ const d=Math.min(devicePixelRatio||1,1.5),W=innerWidth*d|0,H=innerHeight*d|0;
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);sky=nightMode===1?0:nightMode===2?1:Math.max(0,Math.min(1,.5-1.6*Math.cos((dayT-.5)*Math.PI*2)));clearSky();gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const fx=Math.sin(car.h),fz=Math.cos(car.h),rx=Math.cos(car.h),rz=-Math.sin(car.h); // rx,rz = car's left
+ const fov=Math.max(1.05,Math.min(1.45,2*Math.atan(.62*H/W)));
+ if(foot){const px=pl.x,pz=pl.z,Yp=hgt(px,pz);camera([px,1.7+Yp,pz],[px+Math.sin(pl.h)*10,1.5+Yp,pz+Math.cos(pl.h)*10],fov)}else if(view===0){
+  const ex=car.x-rx*.35+fx*.1,ez=car.z-rz*.35+fz*.1;
+  const Y=hgt(car.x,car.z),slope=hgt(car.x+fx*8,car.z+fz*8)-Y,eye=mine().eye;camera([ex,eye+Y,ez],[ex+fx*10,eye-1.35+Y+slope,ez+fz*10],Math.min(1.25,fov*1.05));
+ }else if(view===2){const Y=hgt(car.x,car.z);camera([car.x+fx*2.4,.95+Y,car.z+fz*2.4],[car.x+fx*12,.8+Y,car.z+fz*12],fov)}else{const Y=hgt(car.x,car.z);camera([car.x-fx*9,4.6+Y,car.z-fz*9],[car.x+fx*4,1+Y,car.z+fz*4],fov)}
+ scene(foot||view!==0,!foot&&view===0);
+ mirrors(d);
+ const cock=view===0&&mode;$('dash').style.display=cock?'block':'none';
+ document.querySelectorAll('.pillar').forEach(e=>e.style.display=cock?'block':'none');
+ $('rot').setAttribute('transform',`rotate(${wheelA*57.3})`);
+ $('kmh').textContent=Math.round(Math.abs(car.v)*3.6);
+ {const pos=foot?pl:car,still=foot||Math.abs(car.v)<1,sh=v=>v?'block':'none';
+  $('exit').style.display=sh(mode&&!foot&&still&&!resting);
+  $('enter').style.display=sh(mode&&foot&&Math.hypot(pl.x-car.x,pl.z-car.z)<5);
+  $('door').style.display=sh(mode&&foot&&!inside&&Math.hypot(pl.x-DOOR.x,pl.z-DOOR.z)<3.5);}
+ {const on=!!sig&&Math.floor(clock*3)%2===0,L2=sig===-1||sig===2,R2=sig===1||sig===2;$('sgL').className=L2?(on?'lit act':'act'):'';$('sgR').className=R2?(on?'lit act':'act'):'';$('sgH').className=sig===2?(on?'lit act':'act'):''}
+ $('drowsy').style.opacity=mode&&tired>85?(tired-85)/15*.8*(.55+.45*Math.sin(clock*2.2)):0;
+ $('speed').style.background=`radial-gradient(circle,#10131a 62%,transparent 63%),conic-gradient(${fuel>20?'#3ddc68':'#ff3b30'} ${fuel}%,#444 0)`;
+ $('pct').textContent='⛽'+Math.ceil(fuel)+'%';$('gname').textContent=manual?(gear<0?'R':gear||'N'):(rev?'R':'D');
+ const st=mode&&!foot&&atStation(),show=mode&&!foot&&(st&&fuel<99||fuel<=0||hp<=0);$('fill').style.display=show?'block':'none';
+ if(show)$('fill').textContent=hp<=0?'🔧 ပြင်မယ်':st?'⛽ ဆီဖြည့်မယ်':'🛢️ ဆီ ခေါ်ဖြည့်မယ်';
+ let t=`💰 <b>${money}</b> ကျပ်`+(mode==='taxi'?` · ခရီး ${trips}`:'')+(hp<100?` · 🔧${hp}%`:'');
+ t+=`<br>🕐 ${tstr()} · 😴${Math.round(tired)}%`;
+ if(job){t+=`<br>📍 ${Math.round(Math.hypot(car.x-job.x,car.z-job.z))} m`;if(job.stage===1)t+=` · ⏱ ${Math.max(0,Math.ceil(job.time))}s · ကားခ ${job.fare}`}
+ if($('info').innerHTML!==t)$('info').innerHTML=t;
+ minimap();
+}
+function loop(t){
+ const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ if(mode&&!document.hidden)update(dt);
+ render();requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
